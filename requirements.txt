@@ -1,0 +1,31 @@
+# HandFreeAI — Offline-First Windows Voice Control Dependencies (Python 3.12, CPU-only)
+# Install PyTorch CPU wheel first on Windows to avoid downloading CUDA packages:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#
+# Then install the remaining dependencies:
+#   pip install -r requirements.txt
+#
+# NOTE: No TTS (pyttsx3, piper) and no OCR/VLM libraries are included.
+
+# Core utilities
+numpy>=1.26.4,<2.2.0
+psutil>=5.9.8
+
+# Audio capture & Silero VAD
+sounddevice>=0.4.7
+silero-vad>=5.1.2
+torch>=2.2.0
+
+# Offline Speech-to-Text (small, int8, CPU)
+faster-whisper>=1.0.3
+
+# Local LLM inference (CPU-only GGUF with grammar/JSON schema support)
+llama-cpp-python>=0.2.90
+
+# Windows UI Automation & Action Execution
+uiautomation>=2.0.19; sys_platform == "win32"
+pywinauto>=0.6.8; sys_platform == "win32"
+pyautogui>=0.9.54
+
+# Global Emergency Stop hotkey listener (Esc)
+pynput>=1.7.7
